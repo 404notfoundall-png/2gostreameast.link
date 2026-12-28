@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://2gostreameast.link/sitemap.xml
