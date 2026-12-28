@@ -1,7 +1,7 @@
 (function () {
   'use strict';
-  var API_URL = 'https://gurux-proxy.404notfoundall.workers.dev/';
-  var CACHE_KEY = '2go_cache_v2';
+  var API_URL = 'https://gurux-proxy.404notfoundall.workers.dev';
+  var CACHE_KEY = '2go_cache_v3';
   var EXTERNAL_WATCH = 'https://fmsports.universaltokenforall.st/watch2/watch.html';
   var SITE_ORIGIN = 'https://2gostreameast.link';
   var SPORTS = [
@@ -17,7 +17,7 @@
     { key: 'motor',  label: 'F1',          icon: '🏎️' },
     { key: 'motogp', label: 'MotoGP',      icon: '🏍️' }
   ];
-  var state = { events: [], days: [], selectedDay: null, sport: 'all', query: '', liveOnly: false, loaded: false, fetching: false };
+  var state = { events: [], days: [], selectedDay: null, sport: 'all', query: '', liveOnly: false, loaded: false, fetching: false, viewMode: 'grid' };
   var $ = function(s, r) { return (r || document).querySelector(s); };
   var $$ = function(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function(c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
@@ -28,7 +28,7 @@
     return EXTERNAL_WATCH + '?id=' + encodeURIComponent(id) + '&from=' + encodeURIComponent(SITE_ORIGIN);
   }
 
-  /* ═══ HOME ARTICLE — 10 Sports Columns + Keywords + Professional Disclaimer ═══ */
+  /* ═══ HOME ARTICLE ═══ */
   var HOME_ARTICLE = '<div class="article-intro-grid">' +
     '<div class="article-num-card"><span class="num">01</span><span class="badge">SPORTS OVERVIEW</span><h3>StreamEast – A Closer Look at the Sports That Shape Global Competition</h3><p><strong>StreamEast</strong> delivers free live sports streaming coverage across a wide range of popular competitions. Explore <strong>NBAstreams</strong>, <strong>NFLstreams</strong>, <strong>MLB</strong>, <strong>NHL</strong>, <strong>UFCstreams</strong>, <strong>BoxingStreams</strong>, <strong>MMAstreams</strong>, <strong>SoccerStreams</strong> and more, with HD sports streams and access to exciting matchups from around the world via <strong>Streameast Schedule</strong>, <strong>Buff streams</strong>, <strong>Crackstreams</strong>, <strong>Methstreams</strong>, <strong>Totalsportek</strong> and <strong>Sportsurge</strong>.</p></div>' +
     '<div class="article-num-card"><span class="num">02</span><span class="badge">FIXTURES</span><h3>StreamEast – Discovering Upcoming Games, Fixtures and Championship Events</h3><p>Find your way through the sporting calendar with organized event listings and dedicated competition sections. Different disciplines follow their own schedules, seasonal structures and championship pathways. <strong>StreamEast Schedule</strong> brings these areas together so visitors can explore <strong>RedditSoccer</strong>, <strong>RedditStreams</strong>, <strong>NBAbite</strong>, <strong>NFLbite</strong> and <strong>Totalsportek</strong> fixtures alongside <strong>Buffstreams</strong> and <strong>Crackstreams</strong> options.</p></div>' +
@@ -220,8 +220,18 @@
     }).join('');
   }
 
+  function applyViewMode() {
+    var sl = $('#scheduleList'), gv = $('#gridViewBtn'), lv = $('#listViewBtn');
+    if (!sl) return;
+    sl.classList.toggle('list-view', state.viewMode === 'list');
+    sl.classList.toggle('grid-view', state.viewMode === 'grid');
+    if (gv) gv.classList.toggle('is-active', state.viewMode === 'grid');
+    if (lv) lv.classList.toggle('is-active', state.viewMode === 'list');
+  }
+
   function renderBoard() {
     var box = $('#scheduleList'); if (!box) return;
+    applyViewMode();
     var list = selectedEvents();
     var liveBadge = $('#liveCountBadge'), liveTotal = dayEvents().filter(isLiveEvent).length;
     if (liveBadge) liveBadge.textContent = liveTotal + ' LIVE MATCHES';
@@ -304,11 +314,10 @@
         $$('.nav-link[data-nav-sport]').forEach(function(x) { x.classList.toggle('is-active', x === l); });
       });
     });
-    var gv = $('#gridViewBtn'), lv = $('#listViewBtn'), sl = $('#scheduleList');
-    if (gv && lv && sl) {
-      gv.addEventListener('click', function() { sl.classList.add('grid-view'); gv.classList.add('is-active'); lv.classList.remove('is-active'); });
-      lv.addEventListener('click', function() { sl.classList.remove('grid-view'); lv.classList.add('is-active'); gv.classList.remove('is-active'); });
-    }
+    var gv = $('#gridViewBtn'), lv = $('#listViewBtn');
+    if (gv) gv.addEventListener('click', function() { state.viewMode = 'grid'; applyViewMode(); });
+    if (lv) lv.addEventListener('click', function() { state.viewMode = 'list'; applyViewMode(); });
+    applyViewMode();
   }
 
   function updateClock() {
