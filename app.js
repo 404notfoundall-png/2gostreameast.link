@@ -1,7 +1,7 @@
 (function () {
   'use strict';
-  var API_URL = 'https://redditsoccer.blog/api/schedule';
-  var CACHE_KEY = '2go_cache_v1';
+  var API_URL = 'https://gurux.sportsguru.st/api/schedule';
+  var CACHE_KEY = '2go_cache_v2';
   var EXTERNAL_WATCH = 'https://fmsports.universaltokenforall.st/watch2/watch.html';
   var SITE_ORIGIN = 'https://2gostreameast.link';
   var SPORTS = [
