@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var API_URL = 'https://gurux.sportsguru.st/api/schedule';
+  var API_URL = 'https://gurux-proxy.404notfoundall.workers.dev/';
   var CACHE_KEY = '2go_cache_v2';
   var EXTERNAL_WATCH = 'https://fmsports.universaltokenforall.st/watch2/watch.html';
   var SITE_ORIGIN = 'https://2gostreameast.link';
